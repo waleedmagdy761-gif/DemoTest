@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Élan Furniture — أثاث مودرن فاخر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Cairo:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --dark: #141414;
+  --dark2: #1e1e1e;
+  --dark3: #2a2a2a;
+  --white: #ffffff;
+  --off-white: #f8f6f2;
+  --text-muted: rgba(255,255,255,0.6);
+  --text-muted2: #888;
+  --radius: 12px;
+  --font-ar: 'Cairo', sans-serif;
+  --font-en: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[data-lang="ar"] body { font-family: var(--font-ar); direction: rtl; }
+[data-lang="en"] body { font-family: var(--font-en); direction: ltr; }
+
+body { background: var(--off-white); color: var(--dark); overflow-x: hidden; }
+
+.ar { display: block; }
+.en { display: none; }
+[data-lang="en"] .ar { display: none; }
+[data-lang="en"] .en { display: block; }
+
+/* ====== NAV ====== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(20,20,20,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px; color: var(--white); font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+.logo span { color: var(--gold); }
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold); font-size: 12px;
+  padding: 5px 14px; border-radius: 20px; cursor: pointer;
+  font-family: inherit; transition: all .2s;
+  letter-spacing: 1px;
+}
+.lang-btn:hover { background: var(--gold); color: var(--dark); }
+.nav-cart {
+  position: relative; color: var(--white); font-size: 22px; cursor: pointer;
+  line-height: 1;
+}
+.cart-count {
+  position: absolute; top: -6px; right: -8px;
+  background: var(--gold); color: var(--dark);
+  font-size: 9px; font-weight: 700;
+  width: 17px; height: 17px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px; background: var(--white);
+  border-radius: 2px; transition: all .3s;
+}
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: rgba(20,20,20,0.97);
+  padding: 24px; z-index: 99;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block; color: rgba(255,255,255,0.8); text-decoration: none;
+  font-size: 16px; padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ====== HERO ====== */
+.hero {
+  height: 100vh; min-height: 600px; max-height: 900px;
+  position: relative; overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1.2s ease;
+  background-size: cover; background-position: center;
+  display: flex; align-items: center;
+}
+.slide.active { opacity: 1; }
+.slide-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(14,14,14,0.82) 0%, rgba(14,14,14,0.4) 60%, transparent 100%);
+}
+[data-lang="en"] .slide-overlay {
+  background: linear-gradient(255deg, rgba(14,14,14,0.82) 0%, rgba(14,14,14,0.4) 60%, transparent 100%);
+}
+.slide-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  width: 100%;
+}
+.slide-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.5);
+  color: var(--gold-light); font-size: 11px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 30px; margin-bottom: 22px;
+}
+.slide-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  color: var(--white); font-weight: 700;
+  line-height: 1.1; margin-bottom: 18px;
+  max-width: 520px;
+}
+.slide-desc {
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: var(--text-muted); line-height: 1.8;
+  max-width: 420px; margin-bottom: 32px;
+}
+.slide-price {
+  font-size: clamp(24px, 3vw, 36px);
+  color: var(--gold); font-family: var(--font-display);
+  margin-bottom: 30px;
+}
+.slide-price small {
+  font-size: 13px; color: var(--text-muted);
+  font-family: var(--font-ar); font-weight: 400; margin-inline-end: 6px;
+}
+[data-lang="en"] .slide-price small { font-family: var(--font-en); }
+.btn-gold {
+  display: inline-block; background: var(--gold); color: var(--dark);
+  padding: 14px 34px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none; font-family: inherit;
+  transition: background .2s, transform .15s;
+  margin-inline-end: 12px;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-block; background: transparent; color: var(--white);
+  padding: 14px 34px; border-radius: 8px; font-size: 14px; font-weight: 400;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.4); font-family: inherit;
+  transition: border-color .2s;
+}
+.btn-outline:hover { border-color: var(--white); }
+.hero-dots {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 5;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.35); cursor: pointer;
+  transition: all .3s;
+}
+.dot.active { background: var(--gold); transform: scale(1.4); }
+.hero-arrows {
+  position: absolute; bottom: 24px; inset-inline-end: 32px;
+  display: flex; gap: 10px; z-index: 5;
+}
+.arrow-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+  color: var(--white); cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.arrow-btn:hover { background: rgba(201,168,76,0.3); border-color: var(--gold); }
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 40px; background: rgba(255,255,255,0.2);
+  animation: scrollDown 1.5s ease infinite;
+}
+@keyframes scrollDown { 0%,100%{opacity:.2;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(0.5)} }
+
+/* ====== SECTIONS ====== */
+section { padding: 80px 24px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px; display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px); font-weight: 700;
+  color: var(--dark); line-height: 1.25;
+}
+.section-head { margin-bottom: 40px; }
+.divider { height: 1px; background: rgba(0,0,0,0.08); margin: 0 24px; }
+
+/* ====== STATS STRIP ====== */
+.stats-strip {
+  background: var(--dark); padding: 36px 24px;
+}
+.stats-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  text-align: center; padding: 16px;
+  border-inline-end: 1px solid rgba(255,255,255,0.1);
+}
+.stat-item:last-child { border: none; }
+.stat-num {
+  font-family: var(--font-display); font-size: 36px;
+  color: var(--gold); font-weight: 700; display: block;
+}
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+/* ====== CATEGORIES ====== */
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.cat-card {
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; height: 240px; cursor: pointer;
+  background: #ddd;
+}
+.cat-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.cat-card:hover img { transform: scale(1.07); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 20px;
+}
+.cat-name { font-size: 17px; font-weight: 600; color: var(--white); }
+.cat-count { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+/* ====== PRODUCTS ====== */
+.products-section { background: var(--off-white); }
+.products-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.product-card {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.07); overflow: hidden;
+  transition: box-shadow .3s, transform .3s;
+}
+.product-card:hover {
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  transform: translateY(-4px);
+}
+.product-img {
+  height: 230px; overflow: hidden; position: relative; background: #f0ede8;
+}
+.product-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.product-card:hover .product-img img { transform: scale(1.05); }
+.product-badge {
+  position: absolute; top: 14px; inset-inline-end: 14px;
+  padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-new { background: var(--gold); color: var(--dark); }
+.badge-hot { background: #e74c3c; color: var(--white); }
+.badge-sale { background: #2c3e50; color: var(--white); }
+.product-info { padding: 20px; }
+.product-cat { font-size: 11px; color: var(--text-muted2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.product-name {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  color: var(--dark); margin-bottom: 8px; line-height: 1.3;
+}
+.product-desc { font-size: 13px; color: var(--text-muted2); line-height: 1.7; margin-bottom: 18px; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.price-wrap { display: flex; flex-direction: column; }
+.price-old { font-size: 12px; color: #bbb; text-decoration: line-through; }
+.price-new { font-size: 22px; font-weight: 700; color: var(--dark); }
+.price-currency { font-size: 12px; font-weight: 400; color: var(--text-muted2); margin-inline-start: 2px; }
+.add-btn {
+  background: var(--dark); color: var(--white);
+  border: none; border-radius: 8px;
+  padding: 10px 20px; font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: inherit;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.add-btn:hover { background: var(--gold); color: var(--dark); }
+.view-all-wrap { text-align: center; margin-top: 40px; }
+.btn-outline-dark {
+  display: inline-block; background: transparent; color: var(--dark);
+  padding: 14px 40px; border-radius: 8px; font-size: 14px;
+  cursor: pointer; border: 1.5px solid var(--dark); font-family: inherit;
+  transition: all .2s;
+}
+.btn-outline-dark:hover { background: var(--dark); color: var(--white); }
+
+/* ====== FEATURES ====== */
+.features-section { background: var(--white); }
+.features-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.feature {
+  text-align: center; padding: 32px 20px;
+  border-radius: var(--radius); border: 1px solid rgba(0,0,0,0.07);
+  background: var(--off-white);
+  transition: border-color .2s;
+}
+.feature:hover { border-color: var(--gold); }
+.feature-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+.feature-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+.feature-desc { font-size: 13px; color: var(--text-muted2); line-height: 1.7; }
+
+/* ====== TESTIMONIALS ====== */
+.testi-section { background: var(--off-white); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testi-card {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.07); padding: 28px;
+}
+.testi-stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; }
+.testi-text {
+  font-size: 14px; color: #555; line-height: 1.8;
+  font-style: italic; margin-bottom: 20px;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--gold); color: var(--dark);
+  font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.testi-name { font-size: 14px; font-weight: 600; color: var(--dark); }
+.testi-loc { font-size: 12px; color: var(--text-muted2); }
+
+/* ====== CTA BANNER ====== */
+.cta-section {
+  background: var(--dark); padding: 0 24px 80px;
+}
+.cta-banner {
+  max-width: 1200px; margin: 0 auto;
+  background: linear-gradient(135deg, #1a1410 0%, #1e1e1e 50%, #141414 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 64px 56px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 40px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.cta-circle {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.1);
+}
+.cta-circle-1 { width: 350px; height: 350px; top: -120px; inset-inline-end: -80px; }
+.cta-circle-2 { width: 200px; height: 200px; bottom: -80px; inset-inline-end: 100px; }
+.cta-label { color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.cta-title {
+  font-family: var(--font-display); font-size: clamp(28px, 3vw, 42px);
+  color: var(--white); font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+}
+.cta-sub { color: var(--text-muted); font-size: 15px; }
+
+/* ====== FOOTER ====== */
+footer { background: var(--dark); padding: 24px; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-logo {
+  font-family: var(--font-display); font-size: 18px; color: var(--white); font-weight: 700;
+}
+.footer-logo span { color: var(--gold); }
+
+/* ====== MOBILE ====== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .slide-content { padding: 0 24px; }
+  .slide-title { max-width: 100%; }
+  .slide-desc { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-inline-end: none; }
+  .cats-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .cta-banner { grid-template-columns: 1fr; padding: 40px 28px; text-align: center; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  section { padding: 56px 20px; }
+  .hero-arrows { display: none; }
+}
+@media (max-width: 480px) {
+  .cats-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .slide-tag { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Élan <span>Furniture</span></a>
+    <ul class="nav-links">
+      <li><a href="#cats"><span class="ar">المجموعات</span><span class="en">Collections</span></a></li>
+      <li><a href="#products"><span class="ar">المنتجات</span><span class="en">Products</span></a></li>
+      <li><a href="#features"><span class="ar">خدماتنا</span><span class="en">Services</span></a></li>
+      <li><a href="#testi"><span class="ar">آراء العملاء</span><span class="en">Reviews</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="toggleLang()">
+        <span class="ar">EN</span><span class="en">ع</span>
+      </button>
+      <div class="nav-cart">
+        🛍️
+        <span class="cart-count">3</span>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#cats"><span class="ar">المجموعات</span><span class="en">Collections</span></a>
+  <a href="#products"><span class="ar">المنتجات</span><span class="en">Products</span></a>
+  <a href="#features"><span class="ar">خدماتنا</span><span class="en">Services</span></a>
+  <a href="#testi"><span class="ar">آراء العملاء</span><span class="en">Reviews</span></a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <!-- Slide 1 -->
+  <div class="slide active"
+    style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=85');">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag ar">✦ جديد 2025</span>
+      <span class="slide-tag en">✦ New Arrival 2025</span>
+      <h1 class="slide-title">
+        <span class="ar">أريكة Velvet<br>الفاخرة</span>
+        <span class="en">Velvet Luxury<br>Sofa Collection</span>
+      </h1>
+      <p class="slide-desc ar">تصميم إيطالي بمسند ظهر قابل للتعديل وأقمشة مخملية بـ 12 لون مختلف — توصيل مجاني</p>
+      <p class="slide-desc en">Italian design with adjustable backrest, premium velvet in 12 colors. Free delivery nationwide.</p>
+      <div class="slide-price">
+        <span class="ar"><small>يبدأ من</small>18,500 ج</span>
+        <span class="en"><small>Starting from</small> EGP 18,500</span>
+      </div>
+      <button class="btn-gold"><span class="ar">اطلب الآن</span><span class="en">Order Now</span></button>
+      <button class="btn-outline"><span class="ar">شاهد المجموعة</span><span class="en">View Collection</span></button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide"
+    style="background-image: url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1600&q=85');">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag ar">✦ الأكثر مبيعاً</span>
+      <span class="slide-tag en">✦ Best Seller</span>
+      <h1 class="slide-title">
+        <span class="ar">غرفة نوم<br>Luxe Series</span>
+        <span class="en">Luxe Series<br>Bedroom Suite</span>
+      </h1>
+      <p class="slide-desc ar">طقم كامل بخشب البلوط الطبيعي وتشطيبات ذهبية مات — تسليم خلال 7 أيام</p>
+      <p class="slide-desc en">Complete set in solid oak with matte gold finishes. Delivered within 7 days.</p>
+      <div class="slide-price">
+        <span class="ar"><small>يبدأ من</small>32,000 ج</span>
+        <span class="en"><small>Starting from</small> EGP 32,000</span>
+      </div>
+      <button class="btn-gold"><span class="ar">اطلب الآن</span><span class="en">Order Now</span></button>
+      <button class="btn-outline"><span class="ar">شاهد المجموعة</span><span class="en">View Collection</span></button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide"
+    style="background-image: url('https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1600&q=85');">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag ar">✦ عرض محدود — خصم 20%</span>
+      <span class="slide-tag en">✦ Limited Offer — 20% OFF</span>
+      <h1 class="slide-title">
+        <span class="ar">طاولة سفرة<br>Diamond</span>
+        <span class="en">Diamond Dining<br>Table</span>
+      </h1>
+      <p class="slide-desc ar">زجاج مقسّى 12 مم مع قاعدة ستانلس ستيل — تتسع لـ 8 أشخاص</p>
+      <p class="slide-desc en">12mm tempered glass with stainless steel base — seats 8 with elegance.</p>
+      <div class="slide-price">
+        <span class="ar"><small>بعد الخصم</small>11,360 ج</span>
+        <span class="en"><small>After 20% off</small> EGP 11,360</span>
+      </div>
+      <button class="btn-gold"><span class="ar">اطلب الآن</span><span class="en">Order Now</span></button>
+      <button class="btn-outline"><span class="ar">شاهد المجموعة</span><span class="en">View Collection</span></button>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+  </div>
+  <div class="hero-arrows">
+    <button class="arrow-btn" onclick="prevSlide()">&#8249;</button>
+    <button class="arrow-btn" onclick="nextSlide()">&#8250;</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">12K+</span>
+      <span class="stat-label ar">عميل سعيد</span>
+      <span class="stat-label en">Happy Clients</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-label ar">منتج فاخر</span>
+      <span class="stat-label en">Luxury Products</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">15</span>
+      <span class="stat-label ar">سنة خبرة</span>
+      <span class="stat-label en">Years Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">27</span>
+      <span class="stat-label ar">محافظة في مصر</span>
+      <span class="stat-label en">Egyptian Governorates</span>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="cats">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag ar">تسوق حسب الفئة</span>
+      <span class="section-tag en">Shop by Category</span>
+      <h2 class="section-title ar">اكتشف مجموعاتنا</h2>
+      <h2 class="section-title en">Discover Our Collections</h2>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=75" alt="Living Room" loading="lazy">
+        <div class="cat-overlay">
+          <div class="cat-name ar">غرفة المعيشة</div>
+          <div class="cat-name en">Living Room</div>
+          <div class="cat-count ar">47 منتج</div>
+          <div class="cat-count en">47 Products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=75" alt="Bedroom" loading="lazy">
+        <div class="cat-overlay">
+          <div class="cat-name ar">غرفة النوم</div>
+          <div class="cat-name en">Bedroom</div>
+          <div class="cat-count ar">31 منتج</div>
+          <div class="cat-count en">31 Products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=75" alt="Dining" loading="lazy">
+        <div class="cat-overlay">
+          <div class="cat-name ar">غرفة الطعام</div>
+          <div class="cat-name en">Dining Room</div>
+          <div class="cat-count ar">22 منتج</div>
+          <div class="cat-count en">22 Products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=75" alt="Office" loading="lazy">
+        <div class="cat-overlay">
+          <div class="cat-name ar">المكتب</div>
+          <div class="cat-name en">Office</div>
+          <div class="cat-count ar">18 منتج</div>
+          <div class="cat-count en">18 Products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag ar">منتجات مختارة</span>
+      <span class="section-tag en">Featured Products</span>
+      <h2 class="section-title ar">الأكثر مبيعاً هذا الشهر</h2>
+      <h2 class="section-title en">Best Sellers This Month</h2>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Velvet Sofa" loading="lazy">
+          <span class="product-badge badge-new ar">جديد</span>
+          <span class="product-badge badge-new en">New</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">غرفة معيشة</div>
+          <div class="product-cat en">Living Room</div>
+          <div class="product-name ar">أريكة Velvet الفاخرة</div>
+          <div class="product-name en">Velvet Luxury Sofa</div>
+          <div class="product-desc ar">3 مقاعد — قماش مخمل إيطالي — أقدام ذهبية مات</div>
+          <div class="product-desc en">3-seater — Italian velvet fabric — matte gold legs</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-old ar">22,000 ج</span>
+              <span class="price-old en">EGP 22,000</span>
+              <span class="price-new">18,500 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80" alt="King Bed" loading="lazy">
+          <span class="product-badge badge-hot ar">الأكثر مبيعاً</span>
+          <span class="product-badge badge-hot en">Best Seller</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">غرفة نوم</div>
+          <div class="product-cat en">Bedroom</div>
+          <div class="product-name ar">سرير Luxe King</div>
+          <div class="product-name en">Luxe King Bed</div>
+          <div class="product-desc ar">خشب بلوط طبيعي — مقاس King — رأسية منجدة بالمخمل</div>
+          <div class="product-desc en">Solid oak — King size — velvet upholstered headboard</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-new">12,800 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=80" alt="Diamond Table" loading="lazy">
+          <span class="product-badge badge-sale ar">خصم 20%</span>
+          <span class="product-badge badge-sale en">20% OFF</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">غرفة طعام</div>
+          <div class="product-cat en">Dining Room</div>
+          <div class="product-name ar">طاولة Diamond — 8 أشخاص</div>
+          <div class="product-name en">Diamond Dining Table — 8 Seats</div>
+          <div class="product-desc ar">زجاج مقسّى 12 مم — قاعدة ستانلس ستيل فضي</div>
+          <div class="product-desc en">12mm tempered glass — silver stainless steel base</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-old ar">14,200 ج</span>
+              <span class="price-old en">EGP 14,200</span>
+              <span class="price-new">11,360 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Office Desk" loading="lazy">
+          <span class="product-badge badge-new ar">جديد</span>
+          <span class="product-badge badge-new en">New</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">مكتب</div>
+          <div class="product-cat en">Office</div>
+          <div class="product-name ar">مكتب Executive</div>
+          <div class="product-name en">Executive Office Desk</div>
+          <div class="product-desc ar">خشب وول نت طبيعي — أدراج مع قفل مخفي — تشطيب عالي</div>
+          <div class="product-desc en">Natural walnut wood — hidden lock drawers — premium finish</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-new">8,900 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Sectional" loading="lazy">
+          <span class="product-badge badge-hot ar">الأكثر طلباً</span>
+          <span class="product-badge badge-hot en">Top Rated</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">غرفة معيشة</div>
+          <div class="product-cat en">Living Room</div>
+          <div class="product-name ar">كنبة L Shape Prestige</div>
+          <div class="product-name en">L-Shape Prestige Sofa</div>
+          <div class="product-desc ar">جلد طبيعي 100% — وسائد مريحة — تصميم زاوية عصري</div>
+          <div class="product-desc en">100% genuine leather — memory foam cushions — modern corner design</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-old ar">28,000 ج</span>
+              <span class="price-old en">EGP 28,000</span>
+              <span class="price-new">22,500 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&q=80" alt="Wardrobe" loading="lazy">
+          <span class="product-badge badge-sale ar">عرض خاص</span>
+          <span class="product-badge badge-sale en">Special Offer</span>
+        </div>
+        <div class="product-info">
+          <div class="product-cat ar">غرفة نوم</div>
+          <div class="product-cat en">Bedroom</div>
+          <div class="product-name ar">دولاب Palazzo 5 أبواب</div>
+          <div class="product-name en">Palazzo 5-Door Wardrobe</div>
+          <div class="product-desc ar">مرايا كاملة — إضاءة LED داخلية — تقسيم ذكي للتخزين</div>
+          <div class="product-desc en">Full mirrors — LED interior lighting — smart storage dividers</div>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="price-old ar">19,500 ج</span>
+              <span class="price-old en">EGP 19,500</span>
+              <span class="price-new">15,600 <span class="price-currency ar">ج</span><span class="price-currency en">EGP</span></span>
+            </div>
+            <button class="add-btn"><span class="ar">أضف للسلة</span><span class="en">Add to Cart</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="view-all-wrap">
+      <button class="btn-outline-dark"><span class="ar">عرض كل المنتجات</span><span class="en">View All Products</span></button>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag ar">لماذا Élan Furniture</span>
+      <span class="section-tag en">Why Élan Furniture</span>
+      <h2 class="section-title ar">نقدم أكثر من مجرد أثاث</h2>
+      <h2 class="section-title en">More Than Just Furniture</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="feature-icon">🚚</span>
+        <div class="feature-title ar">توصيل مجاني</div>
+        <div class="feature-title en">Free Delivery</div>
+        <div class="feature-desc ar">لجميع الطلبات فوق 5,000 جنيه داخل مصر بالكامل</div>
+        <div class="feature-desc en">On all orders above EGP 5,000 across all of Egypt</div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🛡️</span>
+        <div class="feature-title ar">ضمان 5 سنوات</div>
+        <div class="feature-title en">5-Year Warranty</div>
+        <div class="feature-desc ar">ضمان شامل على الهيكل والتشطيبات والأقمشة</div>
+        <div class="feature-desc en">Full warranty on structure, finishes, and fabrics</div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔄</span>
+        <div class="feature-title ar">إرجاع مجاني 30 يوم</div>
+        <div class="feature-title en">30-Day Free Returns</div>
+        <div class="feature-desc ar">لو مش راضي خلال 30 يوم، هنرجع فلوسك كاملة</div>
+        <div class="feature-desc en">Not satisfied? Full refund within 30 days, no questions asked</div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🎨</span>
+        <div class="feature-title ar">تصميم حسب الطلب</div>
+        <div class="feature-title en">Custom Orders</div>
+        <div class="feature-desc ar">نصنع قطعتك بالقياس واللون والخامة اللي تختاره</div>
+        <div class="feature-desc en">We build your piece to your exact size, color and material</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testi" class="testi-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag ar">آراء عملائنا</span>
+      <span class="section-tag en">Customer Reviews</span>
+      <h2 class="section-title ar">بيقولوا إيه عنّا</h2>
+      <h2 class="section-title en">What They Say About Us</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text ar">"تجربة شراء رائعة من الأول للآخر — التسليم في الموعد، الجودة فاقت توقعاتي، والأثاث أجمل من الصور بكتير"</p>
+        <p class="testi-text en">"Outstanding buying experience from start to finish. Delivery was on time, and quality exceeded my expectations."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ر.ع</div>
+          <div>
+            <div class="testi-name ar">ريم عبدالله</div>
+            <div class="testi-name en">Reem Abdullah</div>
+            <div class="testi-loc ar">القاهرة الجديدة</div>
+            <div class="testi-loc en">New Cairo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text ar">"اشتريت طقم غرفة نوم كامل وفعلاً مش هتلاقي نفس الجودة دي بنفس السعر في أي مكان تاني في مصر"</p>
+        <p class="testi-text en">"Bought a complete bedroom set — unmatched quality for the price. Haven't seen anything like it anywhere else in Egypt."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">م.ح</div>
+          <div>
+            <div class="testi-name ar">محمود حسن</div>
+            <div class="testi-name en">Mahmoud Hassan</div>
+            <div class="testi-loc ar">الإسكندرية</div>
+            <div class="testi-loc en">Alexandria</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text ar">"خدمة التصميم حسب الطلب ميزتهم الكبيرة — عملوا معايا الكنبة بالقياس المحدد وجت زي ما بالضبط بديتهم"</p>
+        <p class="testi-text en">"Custom design is their biggest advantage — they made my sofa to exact measurements and it came out perfectly."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">س.م</div>
+          <div>
+            <div class="testi-name ar">سارة محمد</div>
+            <div class="testi-name en">Sara Mohamed</div>
+            <div class="testi-loc ar">المنصورة</div>
+            <div class="testi-loc en">Mansoura</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="container" style="padding-top: 80px;">
+    <div class="cta-banner">
+      <div class="cta-circle cta-circle-1"></div>
+      <div class="cta-circle cta-circle-2"></div>
+      <div class="cta-text">
+        <p class="cta-label ar">✦ عرض خاص — محدود الوقت</p>
+        <p class="cta-label en">✦ Special Offer — Limited Time</p>
+        <h2 class="cta-title ar">صمّم بيتك معانا<br>من الصفر</h2>
+        <h2 class="cta-title en">Design Your Home<br>With Us</h2>
+        <p class="cta-sub ar">استشارة ديكور مجانية مع كل طلب فوق 20,000 جنيه</p>
+        <p class="cta-sub en">Free interior design consultation with every order above EGP 20,000</p>
+      </div>
+      <div>
+        <button class="btn-gold" style="font-size: 15px; padding: 16px 40px;">
+          <span class="ar">ابدأ الآن</span><span class="en">Get Started</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Élan <span>Furniture</span></div>
+    <p class="footer-copy ar">© 2025 Élan Furniture — أثاث مودرن مصنّع في مصر · شحن لجميع المحافظات</p>
+    <p class="footer-copy en">© 2025 Élan Furniture — Modern Furniture Made in Egypt · Shipping Nationwide</p>
+    <p class="footer-copy" style="color: rgba(255,255,255,0.2); font-size: 10px;">Designed by Leida Solutions</p>
+  </div>
+</footer>
+
+<script>
+  // SLIDER
+  let current = 0, total = 3, timer;
+  function goSlide(n) {
+    document.querySelectorAll('.slide')[current].classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = n;
+    document.querySelectorAll('.slide')[current].classList.add('active');
+    document.querySelectorAll('.dot')[current].classList.add('active');
+  }
+  function nextSlide() { goSlide((current + 1) % total); resetTimer(); }
+  function prevSlide() { goSlide((current - 1 + total) % total); resetTimer(); }
+  function resetTimer() { clearInterval(timer); timer = setInterval(nextSlide, 5000); }
+  timer = setInterval(nextSlide, 5000);
+
+  // LANG
+  function toggleLang() {
+    const html = document.documentElement;
+    if (html.getAttribute('data-lang') === 'ar') {
+      html.setAttribute('data-lang', 'en');
+      html.setAttribute('lang', 'en');
+      html.removeAttribute('dir');
+      document.body.style.direction = 'ltr';
+    } else {
+      html.setAttribute('data-lang', 'ar');
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+      document.body.style.direction = 'rtl';
+    }
+  }
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
